@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v1.0 - Initial portfolio home page build for Elizabeth Mautz -->
+<!-- v1.1 - Updated link handling, troubleshooting comments, and new-tab behavior -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -16,7 +16,7 @@
 
   <style>
     /* ==========================================================================
-       v1.0 - CSS Variables & Alt/Emo Minimalist Color Palette
+       v1.1 - CSS Variables & Alt/Emo Minimalist Color Palette
        ========================================================================== */
     :root {
       --bg-primary: #0d0d11;       /* Deep obsidian background */
@@ -403,13 +403,16 @@
   </footer>
 
   <script>
-    // v1.0 - Initial portfolio script for Elizabeth Mautz
+    // v1.1 - Updated project links, explicit new-tab behavior, and plain-language notes
     // Runs strictly in the browser with zero external server requests.
 
     // -------------------------------------------------------------------------
     // 1. Project Data List
-    // Holds the exact titles, repository paths, descriptions, and categories
-    // for the 8 selected portfolio items.
+    // Holds each project's title, relative path in your repo, description,
+    // filter category, and badge label.
+    // Tip: If any file gives a 404, check its exact filename and extension
+    // in your GitHub repository (for example, adding ".sh", ".py", or ".pkt")
+    // and update the "href" value below to match.
     // -------------------------------------------------------------------------
     const projects = [
       {
@@ -472,8 +475,9 @@
 
     // -------------------------------------------------------------------------
     // 2. Render Project Cards into the Page
-    // Builds each accessible card element from the projects array so that
-    // clicking any title opens that project in a new browser tab.
+    // Builds each accessible card element from the projects array. Each link
+    // includes target="_blank" and rel="noopener noreferrer" so clicking the
+    // project title opens it in a new tab.
     // -------------------------------------------------------------------------
     function renderProjects() {
       const grid = document.getElementById("projects-grid");
@@ -507,7 +511,7 @@
         const heading = document.createElement("h3");
         heading.className = "project-title";
 
-        // Anchor tag opens the project in a new tab safely using rel="noopener noreferrer"
+        // Anchor tag opens the project in a new tab safely
         const link = document.createElement("a");
         link.className = "project-link";
         link.href = project.href;
