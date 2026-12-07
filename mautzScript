@@ -2,8 +2,6 @@
 
 #Elizabeth Mautz
 #CSC 272 - U1 - Linux
-#Professor Jonathan S. Weissman
-#11/30/2026
 #Linux Bash Shell Script
 
 #start to the while loop on if the user wants to play again. If, at the end, the user responds "y" then it kicks back up to here to restart the game.
