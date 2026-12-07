@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<!-- v1.0 - Initial portfolio home page build for Elizabeth Mautz -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elizabeth Mautz | Tech Portfolio</title>
+
+  <!-- Google Fonts for clean readability paired with subtle alt/editorial personality -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       v1.0 - CSS Variables & Alt/Emo Minimalist Color Palette
+       ========================================================================== */
+    :root {
+      --bg-primary: #0d0d11;       /* Deep obsidian background */
+      --bg-card: #15151c;          /* Dark charcoal card surface */
+      --bg-card-hover: #1c1c26;    /* Slightly elevated hover surface */
+      --border-subtle: #282836;    /* Muted border line */
+      --accent-primary: #a855f7;   /* Muted electric violet accent */
+      --accent-secondary: #e11d48; /* Deep crimson highlight */
+      --accent-glow: rgba(168, 85, 247, 0.25);
+      --text-primary: #f3f3f7;     /* Crisp off-white for high contrast */
+      --text-secondary: #a4a4b8;   /* Soft slate gray for descriptions */
+      --text-muted: #76768c;       /* Subtle metadata text */
+      --focus-ring: #c084fc;       /* High-visibility keyboard focus outline */
+    }
+
+    /* ==========================================================================
+       Base Reset & Accessibility Helpers
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(225, 29, 72, 0.06), transparent 40%);
+      color: var(--text-primary);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Skip link allows keyboard and screen-reader users to jump straight to projects */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      background: var(--accent-primary);
+      color: #0d0d11;
+      font-weight: 600;
+      padding: 0.6rem 1rem;
+      border-radius: 0.375rem;
+      text-decoration: none;
+      z-index: 100;
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+      outline: 3px solid var(--text-primary);
+      outline-offset: 2px;
+    }
+
+    /* High-visibility keyboard focus indicator across all interactive elements */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* ==========================================================================
+       Layout Container
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ==========================================================================
+       Header / Hero Section
+       ========================================================================== */
+    header {
+      padding: 4.5rem 0 3rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-primary);
+      box-shadow: 0 0 8px var(--accent-primary);
+    }
+
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2.25rem, 5vw, 3.35rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    h1 .accent-slash {
+      color: var(--accent-secondary);
+      font-weight: 600;
+    }
+
+    .bio {
+      font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+      color: var(--text-secondary);
+      max-width: 640px;
+    }
+
+    /* ==========================================================================
+       Main Projects Section & Filter Bar
+       ========================================================================== */
+    main {
+      flex: 1;
+      padding: 3rem 0 4.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title::before {
+      content: "//";
+      font-family: "JetBrains Mono", monospace;
+      color: var(--accent-primary);
+      font-size: 1.1rem;
+    }
+
+    .project-count {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Category Filter Buttons (Accessible & Keyboard Friendly) */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-primary);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background-color: rgba(168, 85, 247, 0.15);
+      color: var(--text-primary);
+      border-color: var(--accent-primary);
+    }
+
+    /* Responsive Project Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+      list-style: none;
+    }
+
+    /* Individual Project Card */
+    .project-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-card:hover,
+    .project-card:focus-within {
+      transform: translateY(-3px);
+      background-color: var(--bg-card-hover);
+      border-color: var(--accent-primary);
+      box-shadow: 0 8px 24px -8px var(--accent-glow);
+    }
+
+    .project-card[hidden] {
+      display: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .project-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-primary);
+      background: rgba(168, 85, 247, 0.1);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .external-icon {
+      color: var(--text-muted);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.85rem;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .project-card:hover .external-icon {
+      color: var(--accent-primary);
+      transform: translate(2px, -2px);
+    }
+
+    /* Clickable Project Title */
+    .project-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-link {
+      color: var(--text-primary);
+      text-decoration: none;
+      display: inline-block;
+      transition: color 0.2s ease;
+    }
+
+    .project-link:hover {
+      color: var(--accent-primary);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .project-description {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    /* Screen-reader only utility class */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    footer span {
+      font-family: "JetBrains Mono", monospace;
+      color: var(--text-secondary);
+    }
+
+    /* Responsive adjustments for smaller phones */
+    @media (max-width: 480px) {
+      header {
+        padding: 3rem 0 2.25rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Accessible skip link for keyboard users -->
+  <a href="#projects-section" class="skip-link">Skip to projects</a>
+
+  <!-- Header / Introduction -->
+  <header>
+    <div class="container">
+      <div class="status-badge">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Open to Entry-Level Tech Roles</span>
+      </div>
+      <h1>Elizabeth Mautz <span class="accent-slash" aria-hidden="true">//</span></h1>
+      <p class="bio">
+        This is my corner of the internet for experimenting, learning, and building small web projects.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main id="projects-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="project-count" id="project-count" aria-live="polite">Showing 8 of 8 projects</p>
+      </div>
+
+      <!-- Optional category filter bar (all projects are shown by default) -->
+      <div class="filter-bar" role="group" aria-label="Filter projects by category">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (8)</button>
+        <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web Apps (4)</button>
+        <button type="button" class="filter-btn" data-filter="scripts" aria-pressed="false">Scripts (2)</button>
+        <button type="button" class="filter-btn" data-filter="security-net" aria-pressed="false">Security & Networking (2)</button>
+      </div>
+
+      <!-- Project Cards Grid (Populated dynamically by JavaScript below) -->
+      <ul class="projects-grid" id="projects-grid"></ul>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© <span id="current-year"></span> Elizabeth Mautz. Built with semantic HTML, CSS & vanilla JS.</p>
+    </div>
+  </footer>
+
+  <script>
+    // v1.0 - Initial portfolio script for Elizabeth Mautz
+    // Runs strictly in the browser with zero external server requests.
+
+    // -------------------------------------------------------------------------
+    // 1. Project Data List
+    // Holds the exact titles, repository paths, descriptions, and categories
+    // for the 8 selected portfolio items.
+    // -------------------------------------------------------------------------
+    const projects = [
+      {
+        title: "Warped Tour Choose Your Own Adventure Game",
+        href: "adventure/index.html",
+        description: "Using AI to code and create mini web applications.",
+        category: "web",
+        badge: "Web App"
+      },
+      {
+        title: "Introduction Page",
+        href: "introduction_page/index.html",
+        description: "CSS and HTML to create an information page about me.",
+        category: "web",
+        badge: "HTML / CSS"
+      },
+      {
+        title: "Metal Trivia Game",
+        href: "my-game/index.html",
+        description: "Using AI to code and create mini web applications.",
+        category: "web",
+        badge: "Web App"
+      },
+      {
+        title: "Sprinkles at Night (Text-Adventure Game)",
+        href: "sprinkles-at-night/index.html",
+        description: "Created on Twine using HTML and CSS.",
+        category: "web",
+        badge: "Twine / Web"
+      },
+      {
+        title: "Metalcore Trivia Game",
+        href: "Bash%20Script%20-%20Metalcore%20Trvia%20Game",
+        description: "Bash Script created on Ubuntu distribution including skills such as: while, until, if then, case, variables, user input",
+        category: "scripts",
+        badge: "Bash Script"
+      },
+      {
+        title: "Infosec Report",
+        href: "InfoSec%20Report%20(DarkSword).pdf",
+        description: "Report looking into the malicious exploit, DarkSword.",
+        category: "security-net",
+        badge: "PDF Report"
+      },
+      {
+        title: "Playlist Creator",
+        href: "Python%20Playlist%20Creator",
+        description: "Python script including skills such as: lists, while, if then, for, files, user input",
+        category: "scripts",
+        badge: "Python"
+      },
+      {
+        title: "Topology with Routers and Switches with OSPF",
+        href: "Routers%20and%20Switches%20with%20OSPF%20(Packet%20Tracer)",
+        description: "Packet Tracer simulation with configuration.",
+        category: "security-net",
+        badge: "Networking"
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 2. Render Project Cards into the Page
+    // Builds each accessible card element from the projects array so that
+    // clicking any title opens that project in a new browser tab.
+    // -------------------------------------------------------------------------
+    function renderProjects() {
+      const grid = document.getElementById("projects-grid");
+      grid.innerHTML = "";
+
+      projects.forEach((project) => {
+        // Create list item card container
+        const listItem = document.createElement("li");
+        listItem.className = "project-card";
+        listItem.dataset.category = project.category;
+
+        // Top row containing category badge and visual external-link arrow
+        const cardTop = document.createElement("div");
+        cardTop.className = "card-top";
+
+        const badge = document.createElement("span");
+        badge.className = "project-tag";
+        badge.textContent = project.badge;
+
+        const arrow = document.createElement("span");
+        arrow.className = "external-icon";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "↗";
+
+        cardTop.appendChild(badge);
+        cardTop.appendChild(arrow);
+
+        // Card main content wrapper (clickable heading + description)
+        const cardBody = document.createElement("div");
+
+        const heading = document.createElement("h3");
+        heading.className = "project-title";
+
+        // Anchor tag opens the project in a new tab safely using rel="noopener noreferrer"
+        const link = document.createElement("a");
+        link.className = "project-link";
+        link.href = project.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = project.title;
+
+        // Screen-reader-only notice informing assistive tech users that the link opens a new tab
+        const srNotice = document.createElement("span");
+        srNotice.className = "sr-only";
+        srNotice.textContent = " (opens in a new tab)";
+        link.appendChild(srNotice);
+
+        heading.appendChild(link);
+
+        const description = document.createElement("p");
+        description.className = "project-description";
+        description.textContent = project.description;
+
+        cardBody.appendChild(heading);
+        cardBody.appendChild(description);
+
+        // Assemble card and append to the grid
+        listItem.appendChild(cardTop);
+        listItem.appendChild(cardBody);
+        grid.appendChild(listItem);
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. Category Filtering Logic
+    // Lets visitors view all projects at once (default) or filter by category,
+    // updating ARIA button states and the live project counter for accessibility.
+    // -------------------------------------------------------------------------
+    function setupFilters() {
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const countDisplay = document.getElementById("project-count");
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const selectedFilter = button.dataset.filter;
+
+          // Update aria-pressed state on all filter buttons
+          filterButtons.forEach((btn) => {
+            btn.setAttribute("aria-pressed", btn === button ? "true" : "false");
+          });
+
+          // Show or hide project cards based on the selected category
+          const cards = document.querySelectorAll(".project-card");
+          let visibleCount = 0;
+
+          cards.forEach((card) => {
+            const matches = selectedFilter === "all" || card.dataset.category === selectedFilter;
+            card.hidden = !matches;
+            if (matches) {
+              visibleCount += 1;
+            }
+          });
+
+          // Announce updated count to screen readers and sighted users
+          countDisplay.textContent = `Showing ${visibleCount} of ${projects.length} projects`;
+        });
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. Footer Year & Page Initialization
+    // Sets the current copyright year automatically and initializes the UI
+    // once the HTML document has finished loading.
+    // -------------------------------------------------------------------------
+    document.addEventListener("DOMContentLoaded", () => {
+      const yearElement = document.getElementById("current-year");
+      if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+      }
+
+      renderProjects();
+      setupFilters();
+    });
+  </script>
+</body>
+</html>
