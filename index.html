@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v1.1 - Updated link handling, troubleshooting comments, and new-tab behavior -->
+<!-- v1.2 - Encodes project paths cleanly with encodeURI and opens all project links in a new tab -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -16,7 +16,7 @@
 
   <style>
     /* ==========================================================================
-       v1.1 - CSS Variables & Alt/Emo Minimalist Color Palette
+       v1.2 - CSS Variables & Alt/Emo Minimalist Color Palette
        ========================================================================== */
     :root {
       --bg-primary: #0d0d11;       /* Deep obsidian background */
@@ -403,16 +403,14 @@
   </footer>
 
   <script>
-    // v1.1 - Updated project links, explicit new-tab behavior, and plain-language notes
+    // v1.2 - Uses encodeURI for file paths and sets target="_blank" on every project link
     // Runs strictly in the browser with zero external server requests.
 
     // -------------------------------------------------------------------------
     // 1. Project Data List
-    // Holds each project's title, relative path in your repo, description,
-    // filter category, and badge label.
-    // Tip: If any file gives a 404, check its exact filename and extension
-    // in your GitHub repository (for example, adding ".sh", ".py", or ".pkt")
-    // and update the "href" value below to match.
+    // Holds each project's title, raw file or folder path, description,
+    // filter category, and badge label. Paths are passed through encodeURI()
+    // when rendered so spaces and symbols work properly in URLs.
     // -------------------------------------------------------------------------
     const projects = [
       {
@@ -445,28 +443,28 @@
       },
       {
         title: "Metalcore Trivia Game",
-        href: "Bash%20Script%20-%20Metalcore%20Trvia%20Game",
+        href: "Bash Script - Metalcore Trvia Game",
         description: "Bash Script created on Ubuntu distribution including skills such as: while, until, if then, case, variables, user input",
         category: "scripts",
         badge: "Bash Script"
       },
       {
         title: "Infosec Report",
-        href: "InfoSec%20Report%20(DarkSword).pdf",
+        href: "InfoSec Report (DarkSword).pdf",
         description: "Report looking into the malicious exploit, DarkSword.",
         category: "security-net",
         badge: "PDF Report"
       },
       {
         title: "Playlist Creator",
-        href: "Python%20Playlist%20Creator",
+        href: "Python Playlist Creator",
         description: "Python script including skills such as: lists, while, if then, for, files, user input",
         category: "scripts",
         badge: "Python"
       },
       {
         title: "Topology with Routers and Switches with OSPF",
-        href: "Routers%20and%20Switches%20with%20OSPF%20(Packet%20Tracer)",
+        href: "Routers and Switches with OSPF (Packet Tracer)",
         description: "Packet Tracer simulation with configuration.",
         category: "security-net",
         badge: "Networking"
@@ -476,8 +474,8 @@
     // -------------------------------------------------------------------------
     // 2. Render Project Cards into the Page
     // Builds each accessible card element from the projects array. Each link
-    // includes target="_blank" and rel="noopener noreferrer" so clicking the
-    // project title opens it in a new tab.
+    // uses encodeURI(project.href), target="_blank", and rel="noopener noreferrer"
+    // so clicking any project title opens it in a new browser tab.
     // -------------------------------------------------------------------------
     function renderProjects() {
       const grid = document.getElementById("projects-grid");
@@ -511,10 +509,10 @@
         const heading = document.createElement("h3");
         heading.className = "project-title";
 
-        // Anchor tag opens the project in a new tab safely
+        // Anchor tag opens the encoded project path in a new tab safely
         const link = document.createElement("a");
         link.className = "project-link";
-        link.href = project.href;
+        link.href = encodeURI(project.href);
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.textContent = project.title;
