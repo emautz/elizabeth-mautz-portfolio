@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v1.2 - Encodes project paths cleanly with encodeURI and opens all project links in a new tab -->
+<!-- v1.3 - Updated Metalcore Trivia Game link to bash-script.sh -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -16,7 +16,7 @@
 
   <style>
     /* ==========================================================================
-       v1.2 - CSS Variables & Alt/Emo Minimalist Color Palette
+       v1.3 - CSS Variables & Alt/Emo Minimalist Color Palette
        ========================================================================== */
     :root {
       --bg-primary: #0d0d11;       /* Deep obsidian background */
@@ -387,7 +387,7 @@
         <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (8)</button>
         <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web Apps (4)</button>
         <button type="button" class="filter-btn" data-filter="scripts" aria-pressed="false">Scripts (2)</button>
-        <button type="button" class="filter-btn" data-filter="security-net" aria-pressed="false">Security & Networking (2)</button>
+        <button type="button" class="filter-btn" data-filter="security-net" aria-pressed="false">Security &amp; Networking (2)</button>
       </div>
 
       <!-- Project Cards Grid (Populated dynamically by JavaScript below) -->
@@ -398,17 +398,17 @@
   <!-- Footer -->
   <footer>
     <div class="container">
-      <p>© <span id="current-year"></span> Elizabeth Mautz. Built with semantic HTML, CSS & vanilla JS.</p>
+      <p>&copy; <span id="current-year"></span> Elizabeth Mautz. Built with semantic HTML, CSS &amp; vanilla JS.</p>
     </div>
   </footer>
 
   <script>
-    // v1.2 - Uses encodeURI for file paths and sets target="_blank" on every project link
+    // v1.3 - Updated Metalcore Trivia Game path to bash-script.sh
     // Runs strictly in the browser with zero external server requests.
 
     // -------------------------------------------------------------------------
     // 1. Project Data List
-    // Holds each project's title, raw file or folder path, description,
+    // Holds each project's title, relative path in your repo, description,
     // filter category, and badge label. Paths are passed through encodeURI()
     // when rendered so spaces and symbols work properly in URLs.
     // -------------------------------------------------------------------------
@@ -443,7 +443,7 @@
       },
       {
         title: "Metalcore Trivia Game",
-        href: "Bash Script - Metalcore Trvia Game",
+        href: "bash-script.sh",
         description: "Bash Script created on Ubuntu distribution including skills such as: while, until, if then, case, variables, user input",
         category: "scripts",
         badge: "Bash Script"
